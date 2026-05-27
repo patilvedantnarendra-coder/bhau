@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भाऊचा धक्का – Seafood Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:   #e8670a;
+    --primary2:  #f58c2a;
+    --accent:    #ffd280;
+    --bg:        #1a0e04;
+    --bg2:       #261508;
+    --bg3:       #341c0a;
+    --surface:   #3d2210;
+    --border:    #5a3318;
+    --border2:   #7a4a22;
+    --text:      #fff5e6;
+    --text2:     #c4996a;
+    --text3:     #7a5030;
+    --cream:     #fff8ef;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 90px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #1a0a02 0%, #2e1505 60%, #1a0e04 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,103,10,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .wave-top {
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 18px;
+    background: repeating-linear-gradient(90deg, #5a3318 0px, #5a3318 12px, transparent 12px, transparent 24px);
+    opacity: 0.2;
+  }
+  .logo-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 2.5px solid var(--primary);
+    margin: 0 auto 1rem;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 0 0 7px rgba(232,103,10,0.10);
+  }
+  .resto-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--primary); letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 2px;
+  }
+  .resto-marathi {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--text); letter-spacing: 0.5px;
+    line-height: 1.1; margin-bottom: 4px;
+  }
+  .tagline { font-size: 13px; color: var(--text2); margin-top: 2px; letter-spacing: 1px; }
+  .info-pills {
+    display: flex; justify-content: center;
+    gap: 8px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(232,103,10,0.12);
+    border: 0.5px solid rgba(232,103,10,0.35);
+    color: var(--primary2); font-size: 11px;
+    padding: 4px 11px; border-radius: 20px;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* NOTICE */
+  .notice-bar {
+    background: rgba(255,210,128,0.08);
+    border-bottom: 0.5px solid rgba(255,210,128,0.20);
+    padding: 10px 1.5rem; font-size: 12px;
+    color: var(--accent); text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* SEARCH */
+  .search-wrap { padding: 12px 1rem 4px; position: relative; }
+  .search-input {
+    width: 100%;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 24px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 42px 10px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--text3); }
+  .search-input:focus { border-color: var(--primary); }
+  .no-results {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--text3); font-size: 14px; display: none;
+  }
+
+  /* FILTERS */
+  .filter-bar {
+    display: flex; gap: 8px;
+    padding: 0.75rem 1rem 0.25rem;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; padding: 6px 14px;
+    border-radius: 20px; cursor: pointer;
+    white-space: nowrap; transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: rgba(232,103,10,0.18);
+    border-color: rgba(232,103,10,0.6);
+    color: var(--primary2);
+  }
+
+  /* MENU */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--primary);
+    padding: 1.5rem 1.5rem 0.75rem;
+    border-bottom: 0.5px solid var(--bg3);
+  }
+  .menu-grid { padding: 0.25rem 1rem; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 8px;
+    border-bottom: 0.5px solid var(--bg3);
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .menu-item:hover { background: rgba(232,103,10,0.06); }
+  .item-emoji {
+    font-size: 34px; width: 52px; height: 52px;
+    border-radius: 12px; background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; border: 0.5px solid var(--border);
+  }
+  .item-info { flex: 1; }
+  .item-name { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .item-desc { font-size: 12px; color: var(--text3); line-height: 1.4; }
+  .item-tags { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .item-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+  .tag-veg     { background: rgba(60,180,80,0.12);  color: #5cd47a; border: 0.5px solid rgba(60,180,80,0.2); }
+  .tag-nonveg  { background: rgba(220,60,40,0.12);  color: #e06050; border: 0.5px solid rgba(220,60,40,0.2); }
+  .tag-spicy   { background: rgba(232,103,10,0.14); color: var(--primary2); border: 0.5px solid rgba(232,103,10,0.25); }
+  .tag-popular { background: rgba(255,210,128,0.10);color: var(--accent); border: 0.5px solid rgba(255,210,128,0.2); }
+  .tag-special { background: rgba(200,150,30,0.12); color: #e0b840; border: 0.5px solid rgba(200,150,30,0.2); }
+  .item-right { text-align: right; flex-shrink: 0; }
+  .item-price { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--primary2); font-weight: 700; }
+  .add-btn {
+    display: block; margin: 6px 0 0 auto;
+    background: none; border: 0.5px solid var(--border);
+    color: var(--text2); font-size: 18px;
+    width: 28px; height: 28px; border-radius: 6px;
+    cursor: pointer; line-height: 1; transition: all 0.15s;
+  }
+  .add-btn:hover { background: rgba(232,103,10,0.18); border-color: var(--primary); color: var(--primary); }
+
+  /* BOTTOM BAR */
+  .order-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    padding: 1rem 1.5rem; background: var(--bg);
+    border-top: 0.5px solid var(--border);
+    display: flex; gap: 10px;
+  }
+  .order-btn {
+    flex: 1; background: var(--primary); color: var(--cream);
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 15px;
+    padding: 14px; cursor: pointer; transition: background 0.15s;
+  }
+  .order-btn:hover { background: var(--primary2); }
+  .call-btn {
+    width: 50px; height: 50px; background: var(--bg2);
+    border: 0.5px solid var(--border); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 22px;
+    flex-shrink: 0; transition: background 0.15s; text-decoration: none;
+  }
+  .call-btn:hover { background: rgba(232,103,10,0.15); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 1.5rem 1rem 0.5rem;
+    font-size: 11px; color: var(--text3); letter-spacing: 0.5px;
+  }
+  .footer a { color: var(--primary2); text-decoration: none; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%; max-width: 370px;
+    max-height: 90vh; overflow-y: auto;
+    animation: popIn 0.25s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+  .modal-header {
+    background: var(--bg3);
+    padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky; top: 0; z-index: 2;
+  }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); }
+  .modal-close {
+    background: none; border: none; color: var(--text2);
+    font-size: 22px; cursor: pointer; line-height: 1;
+  }
+  .modal-body { padding: 16px 20px; }
+
+  .order-list { margin-bottom: 14px; }
+  .order-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; padding: 6px 0;
+    border-bottom: 0.5px solid var(--bg3);
+    color: var(--text);
+  }
+  .order-row:last-child { border-bottom: none; }
+  .order-total {
+    display: flex; justify-content: space-between;
+    font-size: 16px; font-weight: 500;
+    color: var(--primary2); padding: 10px 0 14px;
+    border-top: 1px solid var(--border); margin-top: 4px;
+  }
+
+  /* status badges */
+  .status-box {
+    text-align: center; font-size: 12px;
+    padding: 9px 12px; border-radius: 8px;
+    margin-bottom: 12px; display: none;
+  }
+  .status-box.sending { display: block; color: var(--accent); background: rgba(255,210,128,0.08); }
+  .status-box.sent    { display: block; color: #5cd47a; background: rgba(60,180,80,0.10); }
+  .status-box.error   { display: block; color: #e06050; background: rgba(220,60,40,0.10); }
+
+  /* send buttons */
+  .send-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .sms-btn {
+    width: 100%; background: #25d366; color: #fff;
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 15px;
+    padding: 13px; cursor: pointer; transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .sms-btn:hover { background: #20c05a; }
+  .email-btn {
+    width: 100%; background: var(--surface); color: var(--text);
+    border: 0.5px solid var(--border2); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 15px;
+    padding: 13px; cursor: pointer; transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .email-btn:hover { background: var(--bg3); }
+
+  /* QR */
+  .qr-section {
+    text-align: center;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px; margin-top: 4px;
+  }
+  .qr-label {
+    font-size: 12px; color: var(--text2);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .qr-code-wrap {
+    background: #fff; border-radius: 10px;
+    padding: 10px; display: inline-block; margin-bottom: 10px;
+  }
+  .upi-id { font-size: 13px; color: var(--primary2); font-weight: 500; margin-bottom: 4px; }
+  .qr-note { font-size: 11px; color: var(--text3); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo-ring">🚢</div>
+  <div class="resto-name">Bhaucha Dhakka</div>
+  <div class="resto-marathi">भाऊचा धक्का</div>
+  <div class="tagline">All Seafood Items Available · Veg / Non Veg</div>
+  <div class="info-pills">
+    <span class="pill">📍 Mumbai</span>
+    <span class="pill">🕖 7pm – 11:30pm</span>
+    <span class="pill">📋 Pre Booking Only</span>
+    <span class="pill">⭐ 1,503 Followers</span>
+  </div>
+  <div class="wave-top"></div>
+</div>
+
+<div class="notice-bar">
+  ⚠️ Limited seats — pre booking required &nbsp;|&nbsp; Call to reserve your table
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input class="search-input" type="text" id="searchInput"
+    placeholder="🔍  Search dishes, e.g. prawn, crab, veg..."
+    oninput="searchMenu(this.value)">
+</div>
+
+<!-- FILTERS -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterMenu('all',this)">All Items</button>
+  <button class="filter-btn" onclick="filterMenu('starters',this)">Starters</button>
+  <button class="filter-btn" onclick="filterMenu('seafood',this)">Seafood</button>
+  <button class="filter-btn" onclick="filterMenu('chicken',this)">Chicken</button>
+  <button class="filter-btn" onclick="filterMenu('veg',this)">Veg</button>
+  <button class="filter-btn" onclick="filterMenu('breads',this)">Breads & Rice</button>
+  <button class="filter-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+</div>
+
+<div id="menu-container"></div>
+<div class="no-results" id="noResults">😕 No dishes found. Try another search!</div>
+
+<div class="footer">
+  📞 <a href="tel:8177939858">81779 39858</a> / <a href="tel:8369135695">8369135695</a><br>
+  <a href="https://maps.app.goo.gl/LjMnNb4fHNBwmJDr8">📍 View on Google Maps</a><br><br>
+  @bhaucha_dhakka_7 on Instagram
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="order-bar">
+  <a class="call-btn" href="tel:8177939858" title="Call to book">📞</a>
+  <button class="order-btn" onclick="placeOrder()">
+    🛒 Place Order · <span id="cart-count">0 items</span>
+  </button>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">🧾 Your Order</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="order-list" id="modalOrderList"></div>
+      <div class="order-total">
+        <span>Total Amount</span>
+        <span id="modalTotal">₹0</span>
+      </div>
+
+      <div class="status-box" id="statusBox"></div>
+
+      <!-- SEND BUTTONS -->
+      <div class="send-btns">
+        <button class="sms-btn" id="smsBtn" onclick="sendSMS()">
+          📲 Place Order on WhatsApp
+        </button>
+</div>
+
+      <!-- UPI QR -->
+      <div class="qr-section">
+        <div class="qr-label">💳 Scan & Pay</div>
+        <div class="qr-code-wrap">
+          <canvas id="qrCanvas" width="160" height="160"></canvas>
+        </div>
+        <div class="upi-id">patilvedantnarendra@oksbi</div>
+        <div class="qr-note">Pay via GPay · PhonePe · Paytm · Any UPI app</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const PHONE = '917058959964';   // SMS / WhatsApp number +91 70589 59964
+const UPI   = 'patilvedantnarendra@oksbi';
+
+const menuData = {
+  starters: {
+    label: "Starters",
+    items: [
+      { name:"Kolambi Fry",       desc:"Crispy Konkan-style fried prawns with rice flour coating & kokum chutney", price:320, emoji:"🦐", tags:["nonveg","popular"] },
+      { name:"Fish Tikka",        desc:"Tender fish marinated in coastal masala, grilled on tawa",                 price:280, emoji:"🐟", tags:["nonveg","spicy"] },
+      { name:"Crab Claws Fry",    desc:"Golden fried crab claws with garlic-chilli butter",                        price:380, emoji:"🦀", tags:["nonveg","special"] },
+      { name:"Veg Starter Platter",desc:"Crispy paneer tikka, corn fritters & stuffed mushrooms",                 price:220, emoji:"🥗", tags:["veg"] }
+    ]
+  },
+  seafood: {
+    label: "Seafood Specials",
+    items: [
+      { name:"Surmai (King Fish) Curry", desc:"Signature Malvani curry with fresh King Fish, coconut & kokum",    price:420, emoji:"🐠", tags:["nonveg","popular","special"] },
+      { name:"Crab Masala",             desc:"Fresh mud crab cooked in thick spicy onion-tomato gravy",           price:680, emoji:"🦀", tags:["nonveg","spicy"] },
+      { name:"Kolambi (Prawn) Masala",  desc:"Juicy prawns in rich coconut-based Konkan masala",                  price:480, emoji:"🦐", tags:["nonveg","popular"] },
+      { name:"Lobster Butter Garlic",   desc:"Whole lobster sautéed in butter, garlic & herbs",                   price:980, emoji:"🦞", tags:["nonveg","special"] },
+      { name:"Bombil (Bombay Duck) Fry",desc:"Local favourite — crispy fried Bombay Duck with lime",              price:260, emoji:"🐡", tags:["nonveg","popular"] },
+      { name:"Tisre (Clams) Masala",    desc:"Fresh clams cooked with onion, green chilli & coconut milk",        price:340, emoji:"🐚", tags:["nonveg","spicy"] }
+    ]
+  },
+  chicken: {
+    label: "Chicken",
+    items: [
+      { name:"Chicken Sukka",         desc:"Dry chicken preparation with Malvani masala & fried coconut",      price:320, emoji:"🍗", tags:["nonveg","spicy","popular"] },
+      { name:"Chicken Curry",         desc:"Authentic coastal chicken curry with freshly ground coconut paste", price:290, emoji:"🍛", tags:["nonveg"] },
+      { name:"Tandoori Chicken (Half)",desc:"Clay oven roasted chicken with yogurt & spice marinade",          price:360, emoji:"🔥", tags:["nonveg"] }
+    ]
+  },
+  veg: {
+    label: "Veg Items",
+    items: [
+      { name:"Solkadhi",      desc:"Traditional kokum & coconut milk digestive drink-curry",         price:80,  emoji:"🥥", tags:["veg","popular"] },
+      { name:"Paneer Masala", desc:"Cottage cheese in rich onion-tomato-coconut gravy",             price:260, emoji:"🧆", tags:["veg"] },
+      { name:"Veg Kolhapuri", desc:"Mixed vegetables in fiery Kolhapuri red masala",                price:230, emoji:"🥘", tags:["veg","spicy"] },
+      { name:"Dal Tadka",     desc:"Yellow lentils tempered with ghee, cumin & dried chilli",       price:180, emoji:"🫕", tags:["veg"] }
+    ]
+  },
+  breads: {
+    label: "Breads & Rice",
+    items: [
+      { name:"Bhakri (Jowar/Rice)", desc:"Traditional Konkani flat bread made fresh on tawa",   price:40,  emoji:"🫓", tags:["veg","popular"] },
+      { name:"Butter Naan",         desc:"Soft tandoor bread brushed with butter",              price:60,  emoji:"🥙", tags:["veg"] },
+      { name:"Steamed Rice",        desc:"Plain steamed rice, perfect with any curry",          price:80,  emoji:"🍚", tags:["veg"] },
+      { name:"Masala Bhat",         desc:"Spiced Maharashtrian rice with vegetables & peanuts", price:120, emoji:"🍛", tags:["veg"] }
+    ]
+  },
+  drinks: {
+    label: "Drinks",
+    items: [
+      { name:"Fresh Coconut Water", desc:"Straight from tender green coconut, chilled",              price:60,  emoji:"🥥", tags:["veg","popular"] },
+      { name:"Kokum Sharbat",       desc:"Traditional Konkan summer drink — sweet, tangy, cooling",  price:70,  emoji:"🍹", tags:["veg"] },
+      { name:"Mango Lassi",         desc:"Thick yogurt blended with Alphonso mango pulp",            price:110, emoji:"🥭", tags:["veg"] },
+      { name:"Masala Chaas",        desc:"Spiced buttermilk with roasted cumin & mint",              price:60,  emoji:"🥛", tags:["veg"] }
+    ]
+  }
+};
+
+const tagLabels = {
+  veg:"🌿 Veg", nonveg:"🍖 Non Veg",
+  spicy:"🌶 Spicy", popular:"🔥 Popular", special:"⭐ Chef's Special"
+};
+
+let cart = {};
+let activeFilter = 'all';
+
+/* ── BUILD ITEM ── */
+function buildItemEl(item, id) {
+  const tagsHtml = item.tags.map(t=>`<span class="item-tag tag-${t}">${tagLabels[t]}</span>`).join('');
+  const div = document.createElement('div');
+  div.className = 'menu-item';
+  div.innerHTML = `
+    <div class="item-emoji">${item.emoji}</div>
+    <div class="item-info">
+      <div class="item-name">${item.name}</div>
+      <div class="item-desc">${item.desc}</div>
+      <div class="item-tags">${tagsHtml}</div>
+    </div>
+    <div class="item-right">
+      <div class="item-price">₹${item.price}</div>
+      <button class="add-btn" id="btn-${id}" onclick="addToCart('${id}','${item.name.replace(/'/g,"\\'")}',${item.price})">${cart[id]?cart[id].qty:'+'}</button>
+    </div>`;
+  if (cart[id]) {
+    const b = div.querySelector('.add-btn');
+    b.style.background='rgba(232,103,10,0.2)';
+    b.style.borderColor='#e8670a'; b.style.color='#e8670a';
+  }
+  return div;
+}
+
+/* ── RENDER ── */
+function renderMenu(filter) {
+  const c = document.getElementById('menu-container');
+  c.innerHTML = '';
+  document.getElementById('noResults').style.display = 'none';
+  const keys = filter==='all' ? Object.keys(menuData) : [filter];
+  keys.forEach(key => {
+    if (!menuData[key]) return;
+    const sec = menuData[key];
+    const secEl = document.createElement('div');
+    secEl.innerHTML = `<div class="section-title">${sec.label}</div>`;
+    const grid = document.createElement('div'); grid.className = 'menu-grid';
+    sec.items.forEach((item,i) => grid.appendChild(buildItemEl(item,`${key}-${i}`)));
+    secEl.appendChild(grid);
+    c.appendChild(secEl);
+  });
+}
+
+function filterMenu(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = filter;
+  document.getElementById('searchInput').value = '';
+  renderMenu(filter);
+}
+
+/* ── SEARCH ── */
+function searchMenu(q) {
+  const c = document.getElementById('menu-container');
+  c.innerHTML = '';
+  document.getElementById('noResults').style.display = 'none';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if (!q.trim()) { renderMenu(activeFilter); return; }
+  const term = q.toLowerCase();
+  let found = 0;
+  Object.keys(menuData).forEach(key => {
+    const matched = menuData[key].items.filter(item =>
+      item.name.toLowerCase().includes(term) ||
+      item.desc.toLowerCase().includes(term) ||
+      item.tags.some(t=>t.includes(term))
+    );
+    if (matched.length) {
+      found += matched.length;
+      const secEl = document.createElement('div');
+      secEl.innerHTML = `<div class="section-title">${menuData[key].label}</div>`;
+      const grid = document.createElement('div'); grid.className = 'menu-grid';
+      matched.forEach(item => grid.appendChild(buildItemEl(item,`${key}-${menuData[key].items.indexOf(item)}`)));
+      secEl.appendChild(grid);
+      c.appendChild(secEl);
+    }
+  });
+  if (!found) document.getElementById('noResults').style.display = 'block';
+}
+
+/* ── CART ── */
+function addToCart(id, name, price) {
+  if (!cart[id]) cart[id] = { name, price, qty: 0 };
+  cart[id].qty++;
+  const btn = document.getElementById('btn-'+id);
+  if (btn) {
+    btn.textContent = cart[id].qty;
+    btn.style.background='rgba(232,103,10,0.2)';
+    btn.style.borderColor='#e8670a'; btn.style.color='#e8670a';
+  }
+  const total = Object.values(cart).reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent = total+(total===1?' item':' items');
+}
+
+/* ── MODAL ── */
+function placeOrder() {
+  const items = Object.values(cart).filter(i=>i.qty>0);
+  if (!items.length) { alert('Please add items to your order first! 🛒'); return; }
+  const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+
+  document.getElementById('modalOrderList').innerHTML =
+    items.map(i=>`<div class="order-row"><span>${i.qty}× ${i.name}</span><span>₹${i.price*i.qty}</span></div>`).join('');
+  document.getElementById('modalTotal').textContent = '₹'+total;
+
+  const sb = document.getElementById('statusBox');
+  sb.className='status-box'; sb.textContent='';
+  document.getElementById('smsBtn').disabled = false;
+
+  generateQR(total);
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('orderModal').classList.remove('open'); }
+
+/* ── ORDER MESSAGE ── */
+function buildOrderText() {
+  const items = Object.values(cart).filter(i=>i.qty>0);
+  const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const now = new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+  return { items, total, now,
+    text: `🚢 *NEW ORDER — भाऊचा धक्का*\n` +
+          `📅 ${now}\n\n` +
+          `*ORDER DETAILS:*\n` +
+          items.map(i=>`  • ${i.qty}x ${i.name}  →  ₹${i.price*i.qty}`).join('\n') +
+          `\n\n💰 *TOTAL: ₹${total}*\n` +
+          `💳 UPI: ${UPI}\n\n` +
+          `Please confirm the booking. Thank you! 🙏`
+  };
+}
+
+/* ── SEND VIA WHATSAPP ── */
+function sendSMS() {
+
+  const { text } = buildOrderText();
+
+  const waLink =
+    `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+
+  window.open(waLink, '_blank');
+}
+
+/* ── UPI QR ── */
+function sendEmail() {
+  const { items, total, now, text } = buildOrderText();
+  const subject = encodeURIComponent(`New Order – भाऊचा धक्का | ₹${total} | ${now}`);
+  const body = encodeURIComponent(text.replace(/\*/g,''));
+  const btn = document.getElementById('emailBtn');
+  const sb = document.getElementById('statusBox');
+
+  btn.disabled = true;
+  btn.textContent = '✅ Email App Opened!';
+  sb.className='status-box sending';
+  sb.textContent='📧 Opening email app...';
+
+  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+
+  setTimeout(()=>{
+    sb.className='status-box sent';
+    sb.textContent='✅ Email app opened! Press Send to confirm your order.';
+  }, 800);
+}
+
+/* ── UPI QR ── */
+function generateQR(amount) {
+  const canvas = document.getElementById('qrCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,160,160);
+  const upiStr = `upi://pay?pa=${UPI}&pn=Bhaucha%20Dhakka&am=${amount}&cu=INR&tn=Food%20Order`;
+  const tmp = document.createElement('div');
+  document.body.appendChild(tmp);
+  try {
+    new QRCode(tmp,{ text:upiStr, width:160, height:160,
+      colorDark:'#1a0e04', colorLight:'#ffffff',
+      correctLevel: QRCode.CorrectLevel.M });
+    setTimeout(()=>{
+      const el = tmp.querySelector('img')||tmp.querySelector('canvas');
+      if (el && el.tagName==='IMG') {
+        const img=new Image(); img.onload=()=>ctx.drawImage(img,0,0,160,160); img.src=el.src;
+      } else if (el) { ctx.drawImage(el,0,0,160,160); }
+      document.body.removeChild(tmp);
+    },200);
+  } catch(e) {
+    document.body.removeChild(tmp);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,160,160);
+    ctx.fillStyle='#e8670a'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Scan via GPay',80,76); ctx.fillText('or Paytm',80,96);
+  }
+}
+
+renderMenu('all');
+</script>
+</body>
+</html>
